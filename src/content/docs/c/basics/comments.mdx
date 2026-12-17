@@ -6,3 +6,36 @@ sidebar:
 ---
 
 ## Comments in C
+
+In C language two types of comments are used. 
+
+- `/* */` multiline comments
+- `//` single-line comments
+
+The purpose of using comments in program is to give reader in-code documentation about what file or certain block does. They are solely supposed to be used as notes for code reader. All the comments are removed from program during translation phase by replacing each comment to whitespace. Even though it is not standard of C, `/** **/` is used to demonstrate documentation block. This works because second asterisk will be counted as part of comment for compiler. 
+
+```c title="user.h" wrap
+/**
+In this file all functions and data neccessary for User are stored with their job in the program
+**/
+struct User{
+    int user_age;
+    bool marital_status;
+    char name[50];
+};
+
+```
+
+```c title="main.c"
+#include <stdio.h>
+
+int main(){
+    /**
+    main() function is the entry point for almost all C programs.
+    **/
+    printf("Hello World"); 
+
+    return 0; // end of program 
+}
+
+```
