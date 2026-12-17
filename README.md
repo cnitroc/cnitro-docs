@@ -16,6 +16,8 @@ All commands are run from the root of the project, from a terminal:
 | `deno astro -- --help` | Get help using the Astro CLI                     |
 
 
+No AI Logos by Daniel on [Chequered Ink](https://chequered.ink/human-made-no-ai-logos/).
+
 <img src="./public/human.png" alt="Human made" align="left" width="200">
 <img src="./public/no_ai.png" alt="Human made" align="right" width="200">
 
