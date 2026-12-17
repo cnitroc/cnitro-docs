@@ -1,0 +1,195 @@
+---
+// Value ranges of C arithmetic types.
+// A row without `bits` merges into the `bits` cell of the row above it.
+
+const e = (m: string, x: string) => `${m} · 10<sup>${x}</sup>`;
+const f = (sub: string, norm: string, max: string) => [
+  ['min subnormal', sub],
+  ['min normal', norm],
+  ['max', max],
+];
+
+const ieee = '<a href="https://en.wikipedia.org/wiki/IEEE_754">IEEE-754</a>';
+const x86 =
+  '<a href="https://en.wikipedia.org/wiki/Extended_precision#x86_extended_precision_format">x86</a>';
+
+type Cell = string | string[][] | undefined;
+type Row = { bits?: string; format: string; approx?: Cell; exact?: Cell };
+type Group = { type: string; rows: Row[] };
+
+const groups: Group[] = [
+  {
+    type: 'character',
+    rows: [
+      { bits: '8', format: 'signed', exact: '−128 to 127' },
+      { format: 'unsigned', exact: '0 to 255' },
+      { bits: '16', format: 'UTF-16', exact: '0 to 65535' },
+      { bits: '32', format: 'UTF-32', exact: '0 to 1114111 (0x10ffff)' },
+    ],
+  },
+  {
+    type: 'integer',
+    rows: [
+      { bits: '16', format: 'signed', approx: e('± 3.27', '4'), exact: '−32768 to 32767' },
+      { format: 'unsigned', approx: `0 to ${e('6.55', '4')}`, exact: '0 to 65535' },
+      { bits: '32', format: 'signed', approx: e('± 2.14', '9'), exact: '−2,147,483,648 to 2,147,483,647' },
+      { format: 'unsigned', approx: `0 to ${e('4.29', '9')}`, exact: '0 to 4,294,967,295' },
+      {
+        bits: '64',
+        format: 'signed',
+        approx: e('± 9.22', '18'),
+        exact: '−9,223,372,036,854,775,808 to 9,223,372,036,854,775,807',
+      },
+      { format: 'unsigned', approx: `0 to ${e('1.84', '19')}`, exact: '0 to 18,446,744,073,709,551,615' },
+    ],
+  },
+  {
+    type: 'binary floating-point',
+    rows: [
+      {
+        bits: '32',
+        format: ieee,
+        approx: f(e('± 1.401,298,4', '−45'), e('± 1.175,494,3', '−38'), e('± 3.402,823,4', '38')),
+        exact: f('±0x1p−149', '±0x1p−126', '±0x1.fffffep+127'),
+      },
+      {
+        bits: '64',
+        format: ieee,
+        approx: f(
+          e('± 4.940,656,458,412', '−324'),
+          e('± 2.225,073,858,507,201,4', '−308'),
+          e('± 1.797,693,134,862,315,7', '308'),
+        ),
+        exact: f('±0x1p−1074', '±0x1p−1022', `±0x1.${'f'.repeat(13)}p+1023`),
+      },
+      {
+        bits: '80<sup>[note 1]</sup>',
+        format: x86,
+        approx: f(
+          e('± 3.645,199,531,882,474,602,528', '−4951'),
+          e('± 3.362,103,143,112,093,506,263', '−4932'),
+          e('± 1.189,731,495,357,231,765,021', '4932'),
+        ),
+        exact: f('±0x1p−16445', '±0x1p−16382', `±0x1.${'f'.repeat(15)}ep+16383`),
+      },
+      {
+        bits: '128',
+        format: ieee,
+        approx: f(
+          e('± 6.475,175,119,438,025,110,924,438,958,227,646,552,5', '−4966'),
+          e('± 3.362,103,143,112,093,506,262,677,817,321,752,602,6', '−4932'),
+          e('± 1.189,731,495,357,231,765,085,759,326,628,007,016,2', '4932'),
+        ),
+        exact: f('±0x1p−16494', '±0x1p−16382', `±0x1.${'f'.repeat(28)}p+16383`),
+      },
+    ],
+  },
+  {
+    type: 'decimal floating-point',
+    rows: [
+      {
+        bits: '32',
+        format: ieee,
+        exact: f(e('± 1', '−101'), e('± 1', '−95'), e("± 9.999'999", '96')),
+      },
+      {
+        bits: '64',
+        format: ieee,
+        exact: f(e('± 1', '−398'), e('± 1', '−383'), e("± 9.999'999'999'999'999", '384')),
+      },
+      {
+        bits: '128',
+        format: ieee,
+        exact: f(
+          e('± 1', '−6176'),
+          e('± 1', '−6143'),
+          e(`± 9.${"999'".repeat(10)}999`, '6144'),
+        ),
+      },
+    ],
+  },
+];
+
+// How many rows the `bits` cell at row i spans.
+const span = (rows: Row[], i: number) => {
+  let n = 1;
+  while (rows[i + n] && rows[i + n].bits === undefined) n++;
+  return n;
+};
+
+const cell = (v: Cell) =>
+  !v
+    ? ''
+    : Array.isArray(v)
+      ? `<ul>${v.map(([label, val]) => `<li>${label}:<br/><b>${val}</b></li>`).join('')}</ul>`
+      : `<b>${v}</b>`;
+---
+
+<table class="range-table">
+  <thead>
+    <tr>
+      <th rowspan="2">Type</th>
+      <th rowspan="2">Size in bits</th>
+      <th rowspan="2">Format</th>
+      <th colspan="2">Value range</th>
+    </tr>
+    <tr>
+      <th>Approximate</th>
+      <th>Exact</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      groups.map((g) =>
+        g.rows.map((r, i) => (
+          <tr>
+            {i === 0 && <th scope="rowgroup" rowspan={g.rows.length}>{g.type}</th>}
+            {r.bits !== undefined && <td class="center" rowspan={span(g.rows, i)} set:html={r.bits}></td>}
+            <td class="center" set:html={r.format}></td>
+            <td set:html={cell(r.approx)}></td>
+            <td set:html={cell(r.exact)}></td>
+          </tr>
+        )),
+      )
+    }
+  </tbody>
+</table>
+
+<style is:global>
+  .range-table {
+    display: table; /* Starlight makes tables display: block */
+    border-collapse: collapse;
+    font-size: 0.85em;
+  }
+
+  .range-table th,
+  .range-table td {
+    border: 1px solid var(--sl-color-gray-5);
+    padding: 0.25rem 0.5rem;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+  }
+
+  .range-table th,
+  .range-table td.center {
+    text-align: center;
+  }
+
+  /* plain integer/character values are centered; lists stay left-aligned */
+  .range-table td:not(.center):not(:has(ul)) {
+    text-align: center;
+  }
+
+  .range-table ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+
+  .sl-markdown-content .range-table li + li {
+    margin-top: 0.25rem;
+  }
+
+  .range-table sup {
+    font-size: 0.7em;
+  }
+</style>

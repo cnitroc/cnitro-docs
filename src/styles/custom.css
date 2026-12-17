@@ -1,0 +1,43 @@
+
+.alpha-list ol {
+  list-style-type: lower-alpha;
+}
+.since-group {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  border-left: 3px solid var(--sl-color-accent);
+  background: var(--sl-color-gray-6);
+  border-radius: 0.25rem;
+}
+
+.since-group ol {
+  margin: 0;
+}
+
+/* show "4)" instead of "4." */
+.since-group ol li::marker {
+  content: counter(list-item) ") ";
+}
+.since-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sl-markdown-content .since-row + .since-row {
+  margin-top: 0;
+}
+
+.sl-markdown-content .since-body > ul {
+  margin: 0;
+}
+
+.since-tag {
+  font-size: 0.75em;
+  color: var(--sl-color-gray-3);
+  white-space: nowrap;
+}

@@ -1,0 +1,16 @@
+---
+const { since, until, inline = false } = Astro.props;
+
+const tag = [
+  since && `since ${since}`,
+  until && `until ${until}`,
+].filter(Boolean).map((t) => `(${t})`).join(' ');
+---
+{inline ? (
+  <span class="since-tag">{tag}</span>
+) : (
+  <div class="since-row">
+    <div class="since-body"><slot /></div>
+    <span class="since-tag">{tag}</span>
+  </div>
+)}

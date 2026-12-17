@@ -1,0 +1,56 @@
+---
+title: C++ Language Reference
+description: This is a reference of the core C++ language constructs.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+This is a reference of the core C++ language constructs.
+
+## Write the source
+
+Save this as `hello.c`. Any C11 compiler accepts it, so it is a good first check that your install works.
+
+```c title="hello.c" {5}
+#include <stdio.h>
+
+int main(void) {
+    // Print a greeting
+    printf("Hello, cnitro!\n");
+    return 0;
+}
+```
+
+## Compile and run
+
+Pass the source file and an output name with `-o`. Add `-O2` for an optimized build.
+
+```sh title="Terminal"
+$ cnitro hello.c -o hello
+$ ./hello
+Hello, cnitro!
+```
+
+<Aside type="note">
+Without `-o`, the output is written to `a.out` on Linux and `a.exe` on Windows.
+</Aside>
+
+## Reading diagnostics
+
+Each diagnostic starts with `file:line:col`, then a severity label.
+
+```txt title="Terminal"
+$ cnitro bad.c -o bad
+bad.c:5:12: error: use of undeclared identifier 'count'
+bad.c:3:9: note: did you mean 'cont'?
+bad.c:8:5: warning: unused variable 'tmp'
+1 error, 1 warning generated.
+```
+
+<Aside type="danger" title="Undefined behavior">
+Signed integer overflow is undefined in C and C++. Code like `INT_MAX + 1` may compile without an error, and the optimizer is allowed to assume it never happens.
+</Aside>
+
+<Aside type="tip">
+Fix the first error before the rest. Later errors are often caused by it.
+</Aside>

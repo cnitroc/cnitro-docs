@@ -1,0 +1,84 @@
+---
+title: Get started
+description: First program in C
+sidebar:
+    order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Let's write some code
+
+## Hello World!
+
+Let's write Hello World program in C. 
+
+```c title="main.c"
+#include <stdio.h>
+
+int main(void) {
+    // print a greeting
+    printf("Hello world!\n");
+    return 0;
+}
+```
+So this is our first program. Now we compile this project with the help of terminal and see what it will print.
+
+:::note
+Make sure you have working C compiler. In this documentation, MinGW and Git Bash Terminal are used to guide.
+:::
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+## Compilation and execution of code
+
+<Tabs syncKey="os">
+  <TabItem label="Bash">
+    ```sh frame="none"
+    gcc -o main main.c
+    ./main
+    ```
+  </TabItem>
+  <TabItem label="Powershell">
+    ```powershell frame="none"
+    gcc -o main.exe main.c
+    .\main.exe
+    ```
+  </TabItem>
+</Tabs>
+
+After successful compilation and run, we see this output in our terminal:
+
+```text title="Output"
+Hello world!
+```
+
+Congratulations! Now let's split the code and understand what each line did in the code. 
+
+## Understanding of program
+
+```c title="main.c"
+    #include <stdio.h>
+```
+
+Here `#include` is called preprocessor directive in C language. Its duty is to tell compiler to include **Standard Input Output** header file before compiling. `stdio.h` is Standard Input Output header file. Every c files written high likely include that header file. 
+
+```c title="main.c"
+    int main(void) {
+
+        return 0;
+    }
+```
+In order to give thorough information, I take `main()` function with its closing and beginning curly braces. `main()` function is the mandatory **entry point** where every C program begins executing. Two `{}` curly braces defines the scope of function. Within those two curly braces function is written. `return 0` is the end of `main()` function and it sends back the value `0` to the operating system. By convention returning `0` signals that the  program ran and finished without any errors.
+
+```c title="main.c"
+    // print a greeting
+```
+This line is a single line comment. This line is not part of project that can cause the failure to compile code. Usually comments describe what the code does and how it behaves. So in c language with `//` comments are written.
+
+```c title="main.c"
+    printf("Hello world!\n");
+```
+`printf()` is library function that prints formatted text to the console screen. `"Hello World!\n"` is a string literal enclosed in double quotes. The `\n` at the end is an escape sequence representing a **newline** character, which moves cursor to the next line after printing. `;` semicolon terminates the statement. Every executable instruction in C must end with semicolon.
+
+In the next sections we will analyse bigger and bigger programs as the understanding of C grows in mind.
