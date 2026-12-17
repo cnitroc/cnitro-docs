@@ -2,7 +2,7 @@
 
 [![cnitro-docs](https://img.shields.io/badge/GitHub-cnitroc-181717?logo=github&logoColor=white)](https://github.com/cnitroc/cnitro-docs)
 
-## 🧞 Commands
+## Commands to run the project
 
 All commands are run from the root of the project, from a terminal:
 
@@ -15,6 +15,7 @@ All commands are run from the root of the project, from a terminal:
 | `deno astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `deno astro -- --help` | Get help using the Astro CLI                     |
 
-<div align="center">
-<img src="./public/human.png" alt="Human made" width="200">
-</div>
+
+<img src="./public/human.png" alt="Human made" align="left" width="200">
+<img src="./public/no_ai.png" alt="Human made" align="right" width="200">
+
